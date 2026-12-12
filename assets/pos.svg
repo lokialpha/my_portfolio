@@ -1,0 +1,35 @@
+<svg viewBox="0 0 420 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle r="1" cx="2.5" cy="2.5" fill="#1d1513"/>
+    </pattern>
+    <g id="key" stroke-width="2.6">
+      <rect x="0" y="2.5" width="20" height="12" rx="4" fill="#1c1919"/>
+      <rect width="20" height="12" rx="4" fill="#fff9e6"/>
+    </g>
+    <g id="row"><use href="#key"/><use href="#key" x="26"/><use href="#key" x="52"/></g>
+  </defs>
+  <ellipse cx="207" cy="220" rx="101" ry="7" fill="#7d3c1529"/>
+  <g stroke="#1c1919" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+    <g transform="translate(165 60) rotate(9 58 80) skewX(-8)">
+      <rect x="12" y="8" width="127" height="150" rx="16" fill="#1c1919"/>
+      <path d="M119 5q20 3 20 20v115q0 19-18 19H24q-19 0-20-18Z" fill="#ea652c"/>
+      <path d="M119 5q20 3 20 20v115q0 19-18 19H24q-19 0-20-18Z" fill="url(#dots)"/>
+      <rect width="126" height="146" rx="14" fill="#ff8e4f"/>
+      <path d="M20 18h86" stroke-width="7"/>
+      <path d="M25 18q1-30-18-57l10 4 6-6 9 6 7-6 8 6 7-6 8 6 7-6 8 6 8-6Q103-13 101 18Z" fill="#fffdf4"/>
+      <path d="M35-22h36M39-13h14m10 0h12M42-3h36" stroke-width="2.7"/>
+      <rect x="14" y="33" width="98" height="32" rx="5" fill="#baffbc"/>
+      <path d="M94 42H82v7h12v7H82m6-17v20m-24-3h9m-23 0h7m-22 0h7" stroke-width="3"/>
+      <use href="#row" x="14" y="77"/>
+      <use href="#row" x="14" y="97"/>
+      <use href="#row" x="14" y="117"/>
+      <rect x="92" y="78" width="19" height="14" rx="4" fill="#ffda40" stroke-width="2.6"/>
+      <rect x="92" y="98" width="19" height="34" rx="4" fill="#1c1919" stroke-width="2.6"/>
+      <path d="m97 115 3 3 6-7" stroke="#fffef7" stroke-width="2.5"/>
+    </g>
+    <path d="m116 64 13 12M108 87l14 3m11-45 7 14M289 167l13 4m-18 8 12 12" stroke-width="4.2"/>
+    <path d="M316 64q1 18 17 20-16 2-17 20-2-18-18-20 16-2 18-20Z" fill="#ffda40"/>
+    <path d="M95 150v21m-10-11h20" transform="rotate(-14 95 160)" stroke-width="5"/>
+  </g>
+</svg>

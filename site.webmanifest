@@ -1,21 +1,13 @@
 {
-  "name": "Aung Aung - Web Developer",
+  "name": "Aung Aung (Ace) — Full-Stack Developer & Automation Specialist",
   "short_name": "Aung Aung",
+  "start_url": "./",
   "icons": [
-    {
-      "src": "/web-app-manifest-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/web-app-manifest-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "theme_color": "#499aee",
-  "background_color": "#5ab8f4",
+  "theme_color": "#304ffe",
+  "background_color": "#faf9f6",
   "display": "standalone"
 }

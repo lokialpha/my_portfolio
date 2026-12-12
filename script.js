@@ -1,320 +1,203 @@
 const root = document.documentElement;
-const toggle = document.getElementById("theme-toggle");
-const toggleIcon = toggle.querySelector(".icon");
-const toggleLabel = toggle.querySelector(".label");
-const preferredDark = window.matchMedia("(prefers-color-scheme: dark)");
+const theme = document.querySelector(".theme");
+const menu = document.querySelector(".menu");
+const nav = document.querySelector("#nav");
+const links = Array.from(nav.querySelectorAll("a"));
+const mobile = window.matchMedia("(max-width: 940px)");
 
-const THEME_KEY = "aungaung-theme";
-
-function applyTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  localStorage.setItem(THEME_KEY, theme);
-  if (theme === "dark") {
-    toggleIcon.textContent = "🌙";
-    toggleLabel.textContent = "Dark";
-  } else {
-    toggleIcon.textContent = "☀️";
-    toggleLabel.textContent = "Light";
-  }
-}
-
-function initTheme() {
-  const stored = localStorage.getItem(THEME_KEY);
-  const theme = stored || (preferredDark.matches ? "dark" : "light");
-  applyTheme(theme);
-}
-
-toggle.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-});
-
-// Mobile nav toggle
-const navToggle = document.getElementById("nav-toggle");
-const nav = document.querySelector(".nav");
-if (navToggle && nav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    navToggle.classList.toggle("open", isOpen);
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  // Close nav when a link is clicked (mobile)
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        navToggle.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-}
-
-preferredDark.addEventListener("change", (event) => {
-  if (!localStorage.getItem(THEME_KEY)) {
-    applyTheme(event.matches ? "dark" : "light");
+theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+theme.addEventListener("click", () => {
+  const dark = root.dataset.theme !== "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", String(dark));
+  try {
+    localStorage.setItem("aungaung-theme", root.dataset.theme);
+  } catch {
+    // Private browsing may disable storage. The toggle still works for this visit.
   }
 });
 
-initTheme();
+function showMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  nav.classList.toggle("open", open);
+  if (open) links[0].focus({ preventScroll: true });
+}
 
-// Hero photo fallback if the asset is missing
-const heroPhoto = document.getElementById("hero-photo");
-const heroPhotoCaption = document.querySelector(".photo-caption");
-if (heroPhoto) {
-  const fallbackSvg =
-    "data:image/svg+xml;charset=UTF-8," +
-    encodeURIComponent(
-      `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='880'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%230ea5e9' offset='0%'/><stop stop-color='%239c7bff' offset='100%'/></linearGradient></defs><rect width='800' height='880' fill='url(%23g)'/><text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family=\"Space Grotesk, Arial, sans-serif\" font-size='32' font-weight='700'>Add your photo</text><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='white' opacity='0.9' font-family=\"Space Grotesk, Arial, sans-serif\" font-size='20'>Place file at assets/aungaung.jpeg</text></svg>`
-    );
-  heroPhoto.addEventListener("error", () => {
-    heroPhoto.src = fallbackSvg;
-    heroPhoto.classList.add("photo-placeholder");
-    if (heroPhotoCaption) {
-      heroPhotoCaption.innerHTML =
-        "<span class='chip'>Portrait pending</span><span class='chip soft'>Place your photo at assets/aungaung.jpeg</span>";
-    }
+menu.addEventListener("click", () => showMenu(!nav.classList.contains("open")));
+document.addEventListener("click", (event) => {
+  if (nav.classList.contains("open") && !menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    showMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener("focusin", (event) => {
+  if (nav.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) {
+    showMenu(false);
+  }
+});
+mobile.addEventListener("change", () => showMenu(false));
+
+const sections = links.map(link => document.querySelector(link.hash));
+const header = document.querySelector(".header");
+let current = links[0];
+let frame;
+
+function indicateSection() {
+  frame = null;
+  const guide = header.offsetHeight + Math.min(120, innerHeight / 4);
+  const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
+  const index = atEnd ? links.length - 1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= guide);
+  const active = links[Math.max(0, index)];
+  if (current !== active) {
+    current.removeAttribute("aria-current");
+    active.setAttribute("aria-current", "location");
+    current = active;
+  }
+}
+
+function scheduleSectionCheck() {
+  if (!frame) frame = requestAnimationFrame(indicateSection);
+}
+window.addEventListener("scroll", scheduleSectionCheck, { passive: true });
+window.addEventListener("resize", scheduleSectionCheck);
+window.addEventListener("load", scheduleSectionCheck);
+
+const copy = document.querySelector(".copy");
+const email = document.querySelector("#email");
+const message = document.querySelector(".message");
+let clearMessage;
+copy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(email.textContent);
+    message.textContent = "Email address copied";
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(email);
+    message.textContent = "Email selected. Use Copy to save it.";
+  }
+  clearTimeout(clearMessage);
+  clearMessage = setTimeout(() => { message.textContent = ""; }, 3500);
+});
+
+// Keep the project content in the HTML and open only the selected preview.
+const projectDialog = document.querySelector("#project-dialog");
+const projectTitle = projectDialog.querySelector("#project-title");
+const projectContent = projectDialog.querySelector(".dialog-content");
+const projectActions = projectDialog.querySelector(".dialog-actions");
+for (const button of document.querySelectorAll(".open-project")) {
+  button.addEventListener("click", () => {
+    const project = button.closest("article");
+    const details = project.querySelector("template").content.cloneNode(true);
+    projectTitle.textContent = project.querySelector("h3").textContent;
+    const image = details.querySelector("img");
+    const preview = document.createElement("a");
+    preview.href = image.src;
+    preview.target = "_blank";
+    preview.rel = "noopener";
+    preview.title = "Open full-size screenshot";
+    image.replaceWith(preview);
+    preview.append(image);
+    preview.after(project.querySelector(".stack").cloneNode(true));
+    projectActions.replaceChildren(details.querySelector("a.pill"));
+    projectContent.replaceChildren(details);
+    projectDialog.showModal();
+    projectContent.scrollTop = 0;
+  });
+}
+projectDialog.addEventListener("click", event => {
+  if (event.target !== projectDialog) return;
+  const box = projectDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) projectDialog.close();
+});
+
+const inquiry = document.querySelector("#inquiry");
+const service = inquiry.elements.service;
+const formStatus = document.querySelector("#form-status");
+const draft = document.querySelector("#draft");
+const initialStatus = formStatus.textContent;
+function resetFeedback() {
+  formStatus.textContent = initialStatus;
+  draft.hidden = true;
+  draft.value = "";
+}
+
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    service.value = link.dataset.service;
+    resetFeedback();
   });
 }
 
-// GitHub repo loader for project cards
-const repoCards = document.querySelectorAll("[data-repo]");
-const ENABLE_GITHUB_FETCH = false; // Disable GitHub API calls to avoid 403s/429s locally
-
-async function loadRepoCard(card) {
-  const repoName = card.dataset.repo;
-  const user = card.dataset.user || "lokialpha";
-  const dataLive = (card.dataset.live || "").trim();
-  const fallbackDesc = card.dataset.desc || "Project repository.";
-  const fallbackMeta = card.dataset.meta || "Live preview";
-  const fallbackTitle = card.dataset.title || repoName;
-  if (!repoName) return;
-
-  const titleEl = card.querySelector("h3");
-  const descEl = card.querySelector(".project-desc");
-  const metaEl = card.querySelector(".meta");
-  const linkEl = card.querySelector(".project-link");
-  const liveEl = card.querySelector(".live-link");
-
-  const fallbackGitHubUrl = `https://github.com/${user}/${repoName}`;
-
-  const setLiveLink = (url) => {
-    if (!liveEl) return;
-    if (url) {
-      const href = url.startsWith("http") ? url : `https://${url}`;
-      liveEl.href = href;
-      liveEl.textContent = "Go to website";
-      liveEl.style.display = "inline-flex";
-    } else {
-      liveEl.style.display = "none";
-    }
-  };
-
-  // Prime with fallback content first.
-  if (titleEl) titleEl.textContent = fallbackTitle;
-  if (descEl) descEl.textContent = fallbackDesc;
-  if (metaEl) metaEl.textContent = fallbackMeta;
-  if (linkEl) {
-    linkEl.href = fallbackGitHubUrl;
-    linkEl.textContent = "View on GitHub";
-    linkEl.style.display = "inline-flex";
+inquiry.addEventListener("input", event => {
+  event.target.setCustomValidity("");
+  resetFeedback();
+});
+function prepareEmail() {
+  for (const field of [inquiry.elements.name, inquiry.elements.message]) {
+    field.setCustomValidity(field.value.trim() ? "" : "Please enter more than spaces.");
   }
-  setLiveLink(dataLive);
+  if (!inquiry.reportValidity()) return;
+  const fields = new FormData(inquiry);
+  const topic = service.selectedOptions[0].textContent;
+  const sender = fields.get("name").trim();
+  const subject = topic + " — " + sender;
+  const body = [
+    "Hi Ace,",
+    fields.get("message").trim(),
+    sender + "\n" + fields.get("email").trim()
+  ].join("\n\n");
+  return {subject, body};
+}
 
-  // Skip GitHub fetches by default to avoid 403 errors (rate limits / blockers).
-  if (!ENABLE_GITHUB_FETCH) {
+inquiry.addEventListener("submit", event => {
+  event.preventDefault();
+  const letter = prepareEmail();
+  if (!letter) return;
+  const url = inquiry.action + "?subject=" + encodeURIComponent(letter.subject) +
+    "&body=" + encodeURIComponent(letter.body.replaceAll("\n", "\r\n"));
+  if (url.length > 2000) {
+    showDraft(letter, "This message is too long for an email link. Copy it into an email to " + email.textContent + ".");
     return;
   }
+  formStatus.textContent = "Send from your email app. If it didn’t open, copy the message and email it to " + email.textContent + ".";
+  window.location.href = url;
+});
 
+function showDraft(letter, instructions) {
+  formStatus.textContent = instructions;
+  draft.value = letter.subject + "\n\n" + letter.body;
+  draft.hidden = false;
+  draft.select();
+}
+
+inquiry.querySelector(".copy-draft").addEventListener("click", async () => {
+  const letter = prepareEmail();
+  if (!letter) return;
   try {
-    const response = await fetch(`https://api.github.com/repos/${user}/${repoName}`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!response.ok) {
-      return;
-    }
-
-    const repo = await response.json();
-    if (titleEl) titleEl.textContent = repo.name || repoName;
-    if (descEl) descEl.textContent = repo.description || fallbackDesc;
-    const updated = repo.updated_at ? new Date(repo.updated_at).toISOString().split("T")[0] : "unknown date";
-    if (metaEl) metaEl.textContent = `${updated} • ★ ${repo.stargazers_count} • ${repo.language || "Various"}`;
-    if (linkEl) {
-      linkEl.href = repo.html_url;
-      linkEl.textContent = "View on GitHub";
-      linkEl.style.display = "inline-flex";
-    }
-    let homepage = (repo.homepage || dataLive || "").trim();
-    if (!homepage && repo.has_pages) {
-      homepage = `https://${user}.github.io/${repo.name || repoName}/`;
-    }
-    setLiveLink(homepage);
-  } catch (error) {
-    // Keep fallback content on error.
+    await navigator.clipboard.writeText(letter.subject + "\n\n" + letter.body);
+    draft.hidden = true;
+    formStatus.textContent = "Message copied. Paste it into an email to " + email.textContent + ".";
+  } catch {
+    showDraft(letter, "Your message is selected. Copy it into an email to " + email.textContent + ".");
   }
-}
+});
 
-repoCards.forEach((card) => loadRepoCard(card));
-
-// GitHub profile + latest repo for Experience
-const ghName = document.getElementById("gh-name");
-const ghMeta = document.getElementById("gh-meta");
-const ghBio = document.getElementById("gh-bio");
-const ghRepoTitle = document.getElementById("gh-repo-title");
-const ghRepoMeta = document.getElementById("gh-repo-meta");
-const ghRepoDesc = document.getElementById("gh-repo-desc");
-const ghRepoLink = document.getElementById("gh-repo-link");
-
-async function loadGithubExperience(user) {
-  const fallbackProfile = {
-    name: "lokialpha on GitHub",
-    meta: "See GitHub for followers, repos, and activity.",
-    bio: "Building and shipping projects; live stats appear when GitHub is reachable.",
-  };
-  const fallbackRepo = {
-    title: "Latest repository",
-    meta: "See GitHub for the latest updates.",
-    desc: "Most recent work is available on GitHub.",
-    link: `https://github.com/${user}`,
-  };
-
-  const setProfileFallback = () => {
-    if (ghName) ghName.textContent = fallbackProfile.name;
-    if (ghMeta) ghMeta.textContent = fallbackProfile.meta;
-    if (ghBio) ghBio.textContent = fallbackProfile.bio;
-  };
-
-  const setRepoFallback = () => {
-    if (ghRepoTitle) ghRepoTitle.textContent = fallbackRepo.title;
-    if (ghRepoMeta) ghRepoMeta.textContent = fallbackRepo.meta;
-    if (ghRepoDesc) ghRepoDesc.textContent = fallbackRepo.desc;
-    if (ghRepoLink) {
-      ghRepoLink.href = fallbackRepo.link;
-      ghRepoLink.textContent = "View on GitHub";
-      ghRepoLink.style.display = "inline-flex";
+// Nothing starts hidden, even if scripts or animation are unavailable.
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("enter");
+      target.addEventListener("animationend", () => target.classList.remove("enter"), {once: true});
+      reveal.unobserve(target);
     }
-  };
-
-  // Prime timeline with fallback values before any network calls.
-  setProfileFallback();
-  setRepoFallback();
-
-  if (!ENABLE_GITHUB_FETCH) {
-    return;
-  }
-
-  try {
-    const profileRes = await fetch(`https://api.github.com/users/${user}`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!profileRes.ok) {
-      setProfileFallback();
-    } else {
-      const profile = await profileRes.json();
-      const joined = profile.created_at ? new Date(profile.created_at).toISOString().split("T")[0] : "unknown";
-      if (ghName) ghName.textContent = profile.name ? `${profile.name} on GitHub` : `${user} on GitHub`;
-      if (ghMeta) {
-        ghMeta.textContent = `${profile.followers} followers • ${profile.public_repos} public repos • Joined ${joined}`;
-      }
-      if (ghBio) ghBio.textContent = profile.bio || "No bio provided on GitHub.";
-    }
-  } catch (error) {
-    setProfileFallback();
-  }
-
-  try {
-    const repoRes = await fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=1`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!repoRes.ok) {
-      setRepoFallback();
-      return;
-    }
-    const repos = await repoRes.json();
-    const repo = repos && repos[0];
-    if (!repo) {
-      setRepoFallback();
-      return;
-    }
-    const updated = repo.updated_at ? new Date(repo.updated_at).toISOString().split("T")[0] : "unknown date";
-    if (ghRepoTitle) ghRepoTitle.textContent = repo.name || "Latest repository";
-    if (ghRepoMeta) ghRepoMeta.textContent = `${updated} • ★ ${repo.stargazers_count} • ${repo.language || "Various"}`;
-    if (ghRepoDesc) ghRepoDesc.textContent = repo.description || "Most recently updated repository.";
-    if (ghRepoLink) {
-      ghRepoLink.href = repo.html_url;
-      ghRepoLink.textContent = "View repo";
-      ghRepoLink.style.display = "inline-flex";
-    }
-  } catch (error) {
-    setRepoFallback();
-  }
-}
-
-loadGithubExperience("lokialpha");
-
-// Starfield animation
-const canvas = document.getElementById("star-canvas");
-const ctx = canvas.getContext("2d");
-let stars = [];
-let pointerOffset = { x: 0, y: 0 };
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-
-function createStar() {
-  return {
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    size: Math.random() * 1.3 + 0.3,
-    speed: Math.random() * 0.25 + 0.05,
-    twinkle: Math.random() * 0.6 + 0.4,
-  };
-}
-
-function initStars() {
-  const density = canvas.width < 640 ? 80 : 150;
-  stars = Array.from({ length: density }, createStar);
-}
-
-function drawStars() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const color = getComputedStyle(root).getPropertyValue("--text").trim() || "#eaf0ff";
-  ctx.fillStyle = color;
-
-  stars.forEach((star, index) => {
-    const driftX = pointerOffset.x * (star.size * 0.4);
-    const driftY = pointerOffset.y * (star.size * 0.4);
-
-    star.y += star.speed;
-    if (star.y > canvas.height) {
-      stars[index] = createStar();
-      stars[index].y = 0;
-    }
-
-    const alpha = star.twinkle + Math.sin((Date.now() / 400 + index) % Math.PI) * 0.2;
-    ctx.globalAlpha = Math.max(0.2, Math.min(1, alpha));
-    ctx.beginPath();
-    ctx.arc(star.x + driftX, star.y + driftY, star.size, 0, Math.PI * 2);
-    ctx.fill();
   });
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(drawStars);
+  document.querySelectorAll(".feature, .project, .services > a, .about > div:last-child, .skill-groups > div, .experience li, #inquiry")
+    .forEach(element => reveal.observe(element));
 }
-
-window.addEventListener("resize", () => {
-  resizeCanvas();
-  initStars();
-});
-
-window.addEventListener("pointermove", (event) => {
-  const xNorm = event.clientX / window.innerWidth - 0.5;
-  const yNorm = event.clientY / window.innerHeight - 0.5;
-  pointerOffset = { x: xNorm * 2, y: yNorm * 2 };
-});
-
-resizeCanvas();
-initStars();
-requestAnimationFrame(drawStars);
