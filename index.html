@@ -173,8 +173,40 @@
         </template>
       </article>
       <div class="work-grid">
+        <article class="project" id="loki-daty">
+          <div class="cover"><img src="assets/loki-daty.webp" width="1280" height="820" alt="Loki Daty website showing the mobile reminder dashboard" loading="lazy"></div>
+          <h3>Loki Daty</h3>
+          <p>An offline-first mobile app for birthdays, anniversaries and other important dates.</p>
+          <p class="stack">React Native · Expo · TypeScript · SQLite</p>
+          <button type="button" class="text-link open-project" aria-label="Loki Daty project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <noscript><a href="https://lokidaty.aungaung.org/">Visit Loki Daty</a></noscript>
+          <template>
+            <img src="assets/loki-daty.webp" alt="Loki Daty website with the app’s upcoming events and reminder dashboard" width="1280" height="820">
+            <h4>My work</h4>
+            <p>I built a mobile event tracker that stores dates on the device. Users can set recurring reminders, search their events and restore archived entries.</p>
+            <h4>Data and backups</h4>
+            <p>SQLite keeps events available offline. The app can export them to a JSON backup and import them again.</p>
+            <a class="pill" href="https://lokidaty.aungaung.org/" target="_blank" rel="noopener noreferrer">Visit Loki Daty <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </template>
+        </article>
+        <article class="project" id="alphabook">
+          <div class="cover"><img src="assets/alphabook.webp" width="1280" height="820" alt="AlphaBook web app preview showing the sign-in page for shared reading sessions" loading="lazy"></div>
+          <h3>AlphaBook</h3>
+          <p>A group reading app with shared sessions, chapter and page tracking, and discussion threads.</p>
+          <p class="stack">React · Expo · TypeScript · Supabase</p>
+          <button type="button" class="text-link open-project" aria-label="AlphaBook project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <noscript><a href="https://github.com/lokialpha/AlphaBook">View on GitHub</a></noscript>
+          <template>
+            <img src="assets/alphabook.webp" alt="Local preview of the AlphaBook web app" width="1280" height="820">
+            <h4>My work</h4>
+            <p>I built web and mobile clients for creating reading sessions, posting chapter and page updates, and discussing the book in one thread.</p>
+            <h4>Reading together</h4>
+            <p>Members can share PDFs within a session. The interface supports English and Burmese.</p>
+            <a class="pill" href="https://github.com/lokialpha/AlphaBook" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </template>
+        </article>
         <article class="project" id="alphatech">
-          <div class="cover shop"><img src="assets/shop.svg" width="420" height="256" alt="" loading="lazy"></div>
+          <div class="cover"><img src="assets/alphatech.jpg" width="1280" height="820" alt="AlphaTech product catalog with category and price filters" loading="lazy"></div>
           <h3>AlphaTech Shop</h3>
           <p>A digital storefront where shoppers compare plans and continue their order on Telegram.</p>
           <p class="stack">React · TypeScript · Tailwind CSS</p>
@@ -189,24 +221,8 @@
             <a class="pill" href="https://github.com/lokialpha/alphatech-shop" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
           </template>
         </article>
-        <article class="project" id="ace-pos">
-          <div class="cover pos"><img src="assets/pos.svg" width="420" height="256" alt="" loading="lazy"></div>
-          <h3>Ace POS</h3>
-          <p>A multi-branch point-of-sale system for checkout, receipts and stock tracking.</p>
-          <p class="stack">Next.js · Laravel · PostgreSQL</p>
-          <button type="button" class="text-link open-project" aria-label="Ace POS project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <noscript><a href="https://github.com/lokialpha/pos_project">Original Laravel project</a></noscript>
-          <template>
-            <img src="assets/ace-pos.jpg" alt="Ace POS sign-in screen for store teams and business owners" width="1280" height="820">
-            <h4>My work</h4>
-            <p>I’m building a register for barcode scanning, cash payments and receipts, plus an owner dashboard for branch sales and low-stock items.</p>
-            <h4>Keeping stock accurate</h4>
-            <p>Recording a delivery updates stock and logs the change. Staff can check recent invoices to avoid entering one twice.</p>
-            <a class="pill" href="https://github.com/lokialpha/pos_project" target="_blank" rel="noopener noreferrer">Original Laravel project <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
-          </template>
-        </article>
         <article class="project" id="letsphuket">
-          <div class="cover phuket"><img src="assets/phuket.svg" width="420" height="256" alt="" loading="lazy"></div>
+          <div class="cover"><img src="assets/letsphuket.jpg" width="1280" height="820" alt="LetsPhuket age confirmation screen before entering the catalog" loading="lazy"></div>
           <h3>LetsPhuket</h3>
           <p>A mobile guide to a Phuket shop’s catalog, with product details and visitor information.</p>
           <p class="stack">JavaScript · Supabase · CSS</p>
@@ -219,6 +235,22 @@
             <h4>Keeping the catalog current</h4>
             <p>I connected the site to Supabase so the shop can update listings without changing the page layout. Smaller image previews keep the catalog light on mobile.</p>
             <a class="pill" href="https://github.com/lokialpha/letsphuket" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </template>
+        </article>
+        <article class="project" id="ace-pos">
+          <div class="cover"><img src="assets/ace-pos.jpg" width="1280" height="820" alt="Sign-in screen from the later Ace POS version" loading="lazy"></div>
+          <h3>Point of Sale</h3>
+          <p>An early Laravel project for managing products and orders, started in 2023.</p>
+          <p class="stack">Laravel · PHP · JavaScript</p>
+          <button type="button" class="text-link open-project" aria-label="Point of Sale project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <noscript><a href="https://github.com/lokialpha/pos_project">Original Laravel project</a></noscript>
+          <template>
+            <img src="assets/ace-pos.jpg" alt="Sign-in screen from the later Ace POS version" width="1280" height="820">
+            <h4>My work</h4>
+            <p>I started this project in 2023. The original Laravel app has flows for managing product categories, adding items to a cart and reviewing orders.</p>
+            <h4>Later Ace POS preview</h4>
+            <p>The screenshot shows the sign-in page from a later version of Ace POS. The GitHub link opens the original Laravel project.</p>
+            <a class="pill" href="https://github.com/lokialpha/pos_project" target="_blank" rel="noopener noreferrer">Original Laravel project <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
           </template>
         </article>
       </div>
@@ -294,8 +326,8 @@
           <use href="#heart-shape" fill="#ff627c"/>
           <path stroke="#fff" stroke-width="4" d="M13 21q0-5 5-6"/>
         </svg></h2>
-        <p>I’ve been building web applications since 2024. I like working on both sides of a sale, from the choices a customer sees online to the tools a shop team uses to fill an order.</p>
-        <p>At Johnny Chang &amp; Co., that means helping customers describe the jewelry they want in English or Thai. With Ace POS, it means updating stock when a delivery arrives so staff don’t have to enter the same quantities twice.</p>
+        <p>I like working on both sides of a sale, from the choices a customer sees online to the tools a shop team uses to fill an order.</p>
+        <p>At Johnny Chang &amp; Co., that means helping customers describe the jewelry they want in English or Thai. I first explored retail workflows in 2023 with a Laravel point-of-sale project for managing products and orders.</p>
         <dl class="numbers">
           <div><dt>Developer since</dt><dd>2024</dd></div>
           <div><dt>Projects completed</dt><dd>8</dd></div>
@@ -378,12 +410,22 @@
           <div><h3>Johnny Chang &amp; Co.</h3><p>I’m building a bilingual jewelry store, from the product catalog through to a custom order request that a jeweler can review.</p></div>
         </li>
         <li>
+          <time datetime="2026">2026</time>
+          <div>
+            <h3>Loki Daty &amp; AlphaBook</h3>
+            <p>I built Loki Daty to track important dates and schedule reminders offline. I also built web and mobile clients for AlphaBook so reading groups can share their progress and discuss books.</p>
+          </div>
+        </li>
+        <li>
           <time datetime="2025">2025</time>
           <div><h3>AlphaTech Shop &amp; LetsPhuket</h3><p>I built two catalogs with different goals. AlphaTech helps customers compare plans before messaging the seller. LetsPhuket helps visitors find information before visiting a shop.</p></div>
         </li>
         <li>
-          <time datetime="2024">2024</time>
-          <div><h3>Started working as a developer</h3><p>I began working on web applications, connecting the pages people use with the data and business rules behind them.</p></div>
+          <time datetime="2023">2023</time>
+          <div>
+            <h3>Early point-of-sale project</h3>
+            <p>I started a Laravel project for managing products and categories, adding items to a cart, and reviewing orders.</p>
+          </div>
         </li>
       </ol>
     </section>
