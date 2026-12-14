@@ -5,6 +5,17 @@ const nav = document.querySelector("#nav");
 const links = Array.from(nav.querySelectorAll("a"));
 const mobile = window.matchMedia("(max-width: 940px)");
 
+for (const photo of document.querySelectorAll(".photo-flip")) {
+  const quote = photo.querySelector(".portrait-quote");
+  const announcement = photo.parentElement.querySelector(".photo-announcement");
+  photo.disabled = false;
+  photo.addEventListener("click", () => {
+    const flipped = photo.getAttribute("aria-pressed") === "true";
+    photo.setAttribute("aria-pressed", String(!flipped));
+    if (quote && announcement) announcement.textContent = flipped ? "" : quote.textContent.trim();
+  });
+}
+
 theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
 theme.addEventListener("click", () => {
   const dark = root.dataset.theme !== "dark";
