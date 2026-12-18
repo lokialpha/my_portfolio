@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 128" width="192" height="128"
+     fill="none" stroke="#191821" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Christmas stickers</title>
+  <defs>
+    <path id="bow" d="M32 18C18-3 4 14 18 20l14 1 14-1C60 14 46-3 32 18Z"/>
+    <path id="mitten" d="M18 43 8 29c-5-9 5-15 11-8l2 2v-4C21 1 52 1 52 21c0 9-4 16-9 22Z"/>
+    <path id="cookie" d="M22 25a12.5 12.5 0 1 1 20 0l7-1c10-1 11 12 3 13l-9 1 6 9c5 8-6 14-12 7l-5-7-5 7c-6 7-17 1-12-7l6-9-9-1c-8-1-7-14 3-13Z"/>
+    <path id="tree" d="M32 10 16 29l7-1L12 41l9-2-11 12q22 4 44 0L43 39l9 2-11-13 7 1Z"/>
+    <path id="sock" d="M23 17h27v20q0 10-10 13l-18 6C7 61 2 40 14 35l9-3Z"/>
+    <path id="bell" d="M10 46c0-5 6-4 6-15a16 16 0 0 1 32 0c0 11 6 10 6 15v2H10Z"/>
+  </defs>
+  <style>
+    .edge { fill: white; stroke: white; stroke-width: 10; }
+    .shine { stroke: #fffdf5; stroke-width: 3; }
+    .red { fill: #ff4149; }
+    .gold { fill: #ffcf3e; }
+    .pine { fill: #12b887; }
+  </style>
+
+  <!-- Each 64 × 64 cell includes the white cut edge. -->
+  <g id="present">
+    <use href="#bow" class="edge"/>
+    <path class="edge" d="M9 21h46v11h-3v22H12V32H9Z"/>
+    <use href="#bow" class="gold"/>
+    <path d="m22 15 8 5m12-5-8 5" stroke-width="2.4"/>
+    <rect class="red" x="12" y="25" width="40" height="30" rx="4"/>
+    <path fill="#cf2542" stroke="none" d="M14 31h36v5H14Z"/>
+    <rect x="8" y="20" width="48" height="12" rx="3" fill="#ff6561"/>
+    <path class="gold" d="M27 20h10v35H27Z"/>
+    <path class="shine" d="M14 25h6m-2 15v6"/>
+  </g>
+
+  <g id="knitted-mitten" transform="translate(64)">
+    <use href="#mitten" class="edge"/>
+    <rect class="edge" x="15" y="42" width="32" height="13" rx="4"/>
+    <use href="#mitten" class="pine"/>
+    <path stroke="none" fill="#08816d" d="M47 12q10 10-5 30H24q23-10 23-30Z"/>
+    <path class="shine" d="M36 16v18m-8-13 16 8m-16 0 16-8M27 15l2-2"/>
+    <rect x="15" y="42" width="32" height="13" rx="4" fill="#fffaf0"/>
+    <path d="M23 46v5m8-5v5m8-5v5" stroke="#f6364d"/>
+  </g>
+
+  <g id="gingerbread" transform="translate(128)">
+    <use href="#cookie" class="edge"/>
+    <use href="#cookie" fill="#dc8843"/>
+    <path class="shine" d="M23 12q3 3 6 0t6 0 6 0M17 28l1 6m29-6-1 6M19 47l6 4m20-4-6 4" stroke-width="2.6"/>
+    <path d="M27 18h.1m10 0h.1" stroke-width="4.4"/>
+    <path d="M29 22q3 4 6 0" stroke-width="2"/>
+    <path d="M32 38h.1" stroke="#fff7e6" stroke-width="4"/>
+    <path class="red" stroke-width="2.2" d="M32 29q-10-6-9 1-1 7 9 2 10 5 9-2 1-7-9-1Z"/>
+  </g>
+
+  <g id="evergreen" transform="translate(0 64)">
+    <use href="#tree" class="edge"/>
+    <path class="edge" d="m32 6 10 7-10 10-10-10Zm-5 42h10v9H27Z"/>
+    <rect x="26" y="48" width="12" height="10" rx="2" fill="#b36139"/>
+    <use href="#tree" class="pine"/>
+    <path fill="#067d61" stroke="none" d="m34 27 8 3 6 8-10-2 12 14q-12 2-27 1 16-6 11-24Z"/>
+    <path d="M23 30q8 5 17 3m-20 9q14 3 23-3" stroke="#fff5ca" stroke-width="2.6"/>
+    <path class="gold" d="m32 6 3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1Z" stroke-width="2.6"/>
+    <circle class="red" cx="26" cy="34" r="3.5" stroke-width="2"/>
+    <circle class="red" cx="38" cy="44" r="3.5" stroke-width="2"/>
+  </g>
+
+  <g id="stocking" transform="translate(64 64)">
+    <use href="#sock" class="edge"/>
+    <rect class="edge" x="19" y="8" width="35" height="13" rx="4"/>
+    <use href="#sock" class="red"/>
+    <path class="pine" d="M14 35q11 5 8 21C7 61 2 40 14 35Zm36 0q-11 0-11 15 12-3 11-15Z"/>
+    <path class="gold" stroke="none" d="m34 25 2.4 5 5.6.8-4 4 1 5.2-5-2.5-5 2.5 1-5.2-4-4 5.6-.8Z"/>
+    <rect x="19" y="8" width="35" height="13" rx="4" fill="#fffaf0"/>
+    <path d="M26 15h7" stroke="#b0d2f0" stroke-width="3.5"/>
+  </g>
+
+  <g id="jingle-bell" transform="translate(128 64)">
+    <use href="#bell" class="edge"/>
+    <circle class="edge" cx="32" cy="49" r="8"/>
+    <use href="#bow" class="edge"/>
+    <circle cx="32" cy="49" r="8" fill="#ff962e"/>
+    <use href="#bell" class="gold"/>
+    <path d="M38 23q5 10-4 18h14q-2-4-2-10 0-5-8-8Z" fill="#ff9b28" stroke="none"/>
+    <path class="shine" d="M22 33q0-5 4-7"/>
+    <path d="M14 42h36" stroke-width="2.4"/>
+    <use href="#bow" class="red"/>
+    <circle cx="32" cy="18" r="5" fill="#ff6665" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -24,8 +24,10 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script defer src="snow.js"></script>
 </head>
-<body>
+<body class="christmas">
+  <canvas class="snow" aria-hidden="true"></canvas>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -37,6 +39,23 @@
     </symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><path d="m3 6 8 6.1a1.7 1.7 0 0 0 2 0L21 6"/></symbol>
     <symbol id="flip" viewBox="0 0 24 24"><path d="M20 9a8 8 0 0 0-13-3L4 9m0-5v5h5m-5 6a8 8 0 0 0 13 3l3-3m0 5v-5h-5"/></symbol>
+    <defs>
+      <path id="cane" d="M17 70 35 22c7-18 33-8 24 11" fill="none"/>
+      <path id="holly" d="M31 46Q14 47 9 28q7 4 10-3 11 4 12 21Zm1 0q10-14 25-5-7 3-5 10-13 6-20-5Z"/>
+    </defs>
+    <symbol id="candy-cane" viewBox="0 0 72 84" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#cane" stroke="#fff" stroke-width="22"/>
+      <use href="#holly" stroke="#fff" stroke-width="7" fill="#fff"/>
+      <use href="#cane" stroke="#191821" stroke-width="17"/>
+      <use href="#cane" stroke="#fffaf3" stroke-width="12"/>
+      <path fill="#ff3748" d="m12 66 15-6-3 9-12 4a6 6 0 0 1 0-7Zm3-8 3-9 15-6-3 9Zm6-17 3-9 15-6-3 9ZM29 21q3-9 10-12l6 10q-3 1-4 4ZM49 6q7 1 12 6l-7 10q-2-4-5-4ZM54 31l12-7q0 7-3 12-7 6-9-5Z"/>
+      <use href="#holly" fill="#12b887" stroke="#191821" stroke-width="2.5"/>
+      <path d="m20 35 10 10 14 1" fill="none" stroke="#046353" stroke-width="2"/>
+      <g fill="#ff4149" stroke="#191821" stroke-width="2.2">
+        <circle cx="27" cy="46" r="5"/><circle cx="36" cy="43" r="5"/><circle cx="35" cy="52" r="5"/>
+      </g>
+      <path fill="currentColor" d="M12 5q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
+    </symbol>
   </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header class="header">
@@ -96,10 +115,13 @@
                 <use href="#outline" stroke="#fff" stroke-width="5.5" stroke-linejoin="round"/>
                 <image href="assets/aungaung.jpeg" width="1080" height="1080" clip-path="url(#person)" style="filter:grayscale(1) contrast(1.07) brightness(1.12)"/>
               </g>
-              <g class="ink" fill="currentColor">
-                <path d="M478 652q1 19 19 22-18 2-19 22-3-19-21-22 18-3 21-22Z"/>
-                <path d="M498 640q1 11 11 12-10 2-11 12-2-10-11-12 10-2 11-12Z"/>
-                <path d="M698 800q1 13 14 15-13 2-14 16-2-14-14-16 12-2 14-15Z"/>
+              <g fill="currentColor">
+                <g class="gleams">
+                  <path d="M478 652q1 19 19 22-18 2-19 22-3-19-21-22 18-3 21-22Z"/>
+                  <path d="M498 640q1 11 11 12-10 2-11 12-2-10-11-12 10-2 11-12Z"/>
+                </g>
+                <use class="festive" href="#candy-cane" x="439" y="619" width="67" height="78"/>
+                <path class="spark" d="M698 800q1 13 14 15-13 2-14 16-2-14-14-16 12-2 14-15Z"/>
               </g>
               <g class="code-doodle" transform="rotate(13 681 682)" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M663 667q-6 4-14 13l15 10M688 662l-13 36M699 670l14 10-14 12"/>
@@ -108,20 +130,35 @@
                 <path d="M429 803c-5 46 37 73 56 57 12-12-16-27-22-7-6 19 21 35 57 31"/>
                 <path d="M508 878q9 5 16 5l-11 10"/>
               </g>
-              <g transform="translate(657 855)"><g class="smiley" stroke="#151515" stroke-width="2.2">
+              <g transform="translate(657 855)"><g id="smiley" class="smiley" stroke="#151515" stroke-width="2.2">
                 <circle r="33" fill="#ffdc40" stroke="#fff" stroke-width="6"/>
                 <circle r="32" fill="#ffdc40"/>
                 <g fill="#151515" stroke="none"><ellipse cx="-9" cy="-7" rx="3.2" ry="7"/><ellipse cx="9" cy="-7" rx="3.2" ry="7"/></g>
                 <path d="M-18 6c5 18 30 18 36 0m-39 1 6-2m30 0 6 2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+                <g class="festive" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="white" stroke="white" stroke-width="6" d="M-31-20q0-6 4-7l2-12-13 4q7-24 29-23 29 0 36 31 5 2 4 8Z"/>
+                  <circle cx="-36" cy="-35" r="10" fill="white" stroke="none"/>
+                  <path fill="#ff3946" d="M-26-24l3-15-14 5q6-24 28-24 28 0 36 34Z"/>
+                  <path fill="#cf1937" stroke="none" d="m-25-28 3-10 7-6-3 13q22-3 40 3l2 4Z"/>
+                  <path d="m-23-39 7-5" fill="none"/>
+                  <path d="M-9-51q8-1 14 4" fill="none" stroke="#ff9b8d" stroke-width="3"/>
+                  <circle cx="-36" cy="-35" r="7" fill="#fffdf5"/>
+                  <path fill="#fffdf5" d="M-28-27q28-10 56 0c6 2 5 15-2 14q-26-8-52 0c-7 1-8-12-2-14Z"/>
+                  <path stroke="#ffa251" stroke-width="4" d="M-21 0h4M17 0h4"/>
+                </g>
               </g></g>
             </svg>
             <span class="photo-back">
               <img src="assets/portrait-back.webp" alt="" width="900" height="900" decoding="async">
               <svg class="portrait-doodles" viewBox="0 0 324 314" fill="none" aria-hidden="true">
                 <g fill="currentColor">
-                  <path d="M47 34q2 18 20 20-18 3-20 20-3-17-20-20 17-2 20-20Z"/>
-                  <path d="M74 27q1 10 11 11-10 2-11 12-2-10-12-12 10-1 12-11Z"/>
-                  <path d="M298 195q1 13 14 15-13 2-14 15-2-13-15-15 13-2 15-15Z"/>
+                  <g class="gleams">
+                    <path d="M47 34q2 18 20 20-18 3-20 20-3-17-20-20 17-2 20-20Z"/>
+                    <path d="M74 27q1 10 11 11-10 2-11 12-2-10-12-12 10-1 12-11Z"/>
+                  </g>
+                  <use class="festive" href="#candy-cane" x="18" y="9" width="67" height="78"/>
+                  <path class="spark" d="M298 195q1 13 14 15-13 2-14 15-2-13-15-15 13-2 15-15Z"/>
+                  <use class="festive" href="#smiley" transform="translate(272 250) scale(.9)"/>
                 </g>
                 <path d="M18 181c-7 33 16 72 38 70 17-1 16-24 1-23-17 1-15 39 18 49l15 3m-12-13 13 14-19 7"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
