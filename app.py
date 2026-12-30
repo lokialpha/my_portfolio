@@ -13,6 +13,12 @@ class PortfolioServer(ThreadingHTTPServer):
 class PortfolioHandler(SimpleHTTPRequestHandler):
   protocol_version = "HTTP/1.1"
 
+  def end_headers(self):
+    # Revalidate the local UI on each visit, while keeping images and fonts cached.
+    if self.path.partition("?")[0].endswith(("/", ".html", ".js", ".css")):
+      self.send_header("Cache-Control", "no-cache")
+    super().end_headers()
+
   # Serve files from the repository root where index.html lives.
   def __init__(self, *args, **kwargs):
     super().__init__(*args, directory=str(ROOT), **kwargs)

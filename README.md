@@ -19,10 +19,12 @@ The server defaults to [localhost on port 8000](http://127.0.0.1:8000/). Set `PO
 ## Updating the site
 
 - Edit the introduction, selected work, services, skills and experience in `index.html`. Each project has a `template` for its details, screenshot and external link.
+- Selected work uses the order of the `.project` articles in `.work-grid`. The cylinder in `script.js` uses each cover image and its template’s link. Drag, swipe, use the arrow keys or select a dot to rotate. Select the center image to open details. Without JavaScript the articles appear as a grid.
 - The original portrait is `assets/aungaung.jpeg`. The introduction uses an SVG clipping path fitted to that image. Adjust the path if the photo changes.
 - Project details use screenshots of the public Johnny Chang & Co. storefront, the local Ace POS sign-in screen, and local previews of AlphaTech Shop and LetsPhuket. The Ace POS source link points to the earlier Laravel project.
-- Update `styles.css` for layout and themes. Navigation, dialogs, form behavior and scroll effects live in `script.js`. The interactive snowfall lives in `snow.js`. The effects respect reduced motion settings.
-- The Christmas heading stickers use a 3 × 2 sheet in `assets/christmas-stickers.svg`. Remove the `christmas` class from `<body>` in `index.html` to restore the original heading and portrait stickers while keeping the snowfall.
+- Update `styles.css` for layout and themes. Navigation, dialogs, form behavior and scroll effects live in `script.js`.
+- Set the `<body>` class in `index.html` to `new-year` or `christmas` to choose the portrait decorations and matching 3 × 2 sticker sheet in `assets/`. Remove the class to restore the original artwork.
+- Snowfall is independent of the artwork and starts off. The header snowflake button in `snow.js` saves the visitor’s choice in local storage under `aungaung-snow` when available. Reduced motion pauses snowfall and disables the button.
 - Keep the redirects in `pages/` so existing bookmarks work. If the domain changes, update `CNAME`, canonical URLs, sharing metadata, `robots.txt` and `sitemap.xml` together.
 
 ## Contact form

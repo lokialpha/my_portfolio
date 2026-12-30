@@ -1,7 +1,16 @@
 (() => {
   const canvas = document.querySelector(".snow");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  const toggle = document.querySelector(".snow-toggle");
+  const ctx = canvas?.getContext("2d");
+  if (!ctx || !toggle) return;
+
+  const preference = "aungaung-snow";
+  let enabled = false;
+  try {
+    enabled = localStorage.getItem(preference) === "on";
+  } catch {
+    // Storage is optional. Snow starts off for new visits.
+  }
 
   // Paint the powder once. A cool, soft edge keeps white flakes visible on paper.
   function texture(dark, blurred) {
@@ -28,8 +37,7 @@
     return sprite;
   }
 
-  const light = [texture(false, false), texture(false, true)];
-  const dark = [texture(true, false), texture(true, true)];
+  let light, dark;
   const motion = matchMedia("screen and (prefers-reduced-motion: no-preference)");
   const flakes = [];
   let width, height, scale, radius, frame, lastTime;
@@ -205,16 +213,28 @@
   const touchEvents = ["touchstart", "touchmove", "touchend", "touchcancel"];
   function sync() {
     cancelAnimationFrame(frame);
-    if (document.hidden || !motion.matches) {
+    const active = enabled && motion.matches;
+    toggle.disabled = !motion.matches;
+    toggle.setAttribute("aria-pressed", String(active));
+    toggle.title = !motion.matches ? "Snow is paused for reduced motion" : active ? "Turn snow off" : "Turn snow on";
+    canvas.hidden = !active || document.hidden;
+    if (canvas.hidden) {
       window.removeEventListener("pointermove", move);
       for (const type of touchEvents) window.removeEventListener(type, touch);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("blur", resetPointer);
+      document.documentElement.removeEventListener("pointerleave", resetPointer);
       resetPointer();
       gusts = [];
+      flakes.length = 0;
       canvas.width = 0;
       return;
     }
+    light ??= [texture(false, false), texture(false, true)];
+    dark ??= [texture(true, false), texture(true, true)];
     resize();
+    window.addEventListener("blur", resetPointer);
+    document.documentElement.addEventListener("pointerleave", resetPointer);
     window.addEventListener("pointermove", move, { passive: true });
     for (const type of touchEvents) window.addEventListener(type, touch, { passive: true });
     window.addEventListener("resize", resize);
@@ -222,8 +242,16 @@
     frame = requestAnimationFrame(animate);
   }
 
-  window.addEventListener("blur", resetPointer);
-  document.documentElement.addEventListener("pointerleave", resetPointer);
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    enabled = !enabled;
+    sync();
+    try {
+      localStorage.setItem(preference, enabled ? "on" : "off");
+    } catch {
+      // Keep the selection for this page when storage is unavailable.
+    }
+  });
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", sync);
   sync();

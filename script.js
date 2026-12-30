@@ -126,6 +126,156 @@ projectDialog.addEventListener("click", event => {
       event.clientY < box.top || event.clientY > box.bottom) projectDialog.close();
 });
 
+function setupProjects(section) {
+  const projects = Array.from(section.querySelectorAll(".project"));
+  const count = projects.length;
+  if (count < 3 || !CSS.supports("width", "1cqi") || !CSS.supports("transform-style", "preserve-3d")) return;
+
+  const viewer = section.querySelector(".work-viewer");
+  const stage = viewer.querySelector(".project-stage");
+  const wheel = stage.querySelector(".project-wheel");
+  const picker = viewer.querySelector(".project-picker");
+  const announcement = viewer.querySelector(".project-announcement");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const step = 360 / count;
+  const slices = 20;
+  // Each image spans 94% of one turn step. The remaining arc separates the projects.
+  const arc = step * .94 / slices;
+  const radius = 1 / (2 * slices * Math.tan(arc * Math.PI / 360));
+  wheel.style.setProperty("--slices", slices);
+  wheel.style.setProperty("--radius-ratio", radius);
+
+  projects.forEach((project, index) => {
+    const face = document.createElement("div");
+    face.className = "project-face";
+    face.dataset.index = index;
+    face.style.setProperty("--angle", index * step + "deg");
+    face.style.setProperty("--image", `url("${project.querySelector(".cover img").src}")`);
+    for (let i = 0; i < slices; i++) {
+      const slice = document.createElement("span");
+      slice.className = "project-slice";
+      slice.style.setProperty("--arc", (i - (slices - 1) / 2) * arc + "deg");
+      slice.style.setProperty("--offset", i / (slices - 1) * 100 + "%");
+      face.append(slice);
+    }
+    wheel.append(face);
+
+    const name = project.querySelector("h3").textContent;
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Show " + name);
+    dot.title = name;
+    dot.addEventListener("click", () => select(index));
+    picker.append(dot);
+
+    const actions = document.createElement("div");
+    actions.className = "project-actions";
+    const link = project.querySelector("template").content.querySelector("a.pill").cloneNode(true);
+    link.className = "text-link";
+    actions.append(project.querySelector(".open-project"), link);
+    project.append(actions);
+  });
+
+  let current = 0;
+  let rotation = 0;
+  function turn(angle) {
+    wheel.style.setProperty("--rotation", angle + "deg");
+  }
+
+  function select(index) {
+    // Keep the angle continuous when wrapping between the last and first projects.
+    const next = (index + count) % count;
+    let distance = next - current;
+    if (Math.abs(distance) > count / 2) distance -= Math.sign(distance) * count;
+    rotation -= distance * step;
+    turn(rotation);
+    current = next;
+    projects.forEach((project, i) => {
+      project.inert = i !== current;
+      if (i === current) picker.children[i].setAttribute("aria-current", "true");
+      else picker.children[i].removeAttribute("aria-current");
+    });
+    const name = projects[current].querySelector("h3").textContent;
+    announcement.textContent = `${name}, project ${current + 1} of ${count}`;
+  }
+
+  viewer.querySelector(".previous-project").addEventListener("click", () => select(current - 1));
+  viewer.querySelector(".next-project").addEventListener("click", () => select(current + 1));
+  section.addEventListener("keydown", event => {
+    if (projectDialog.open || event.target.closest(".section-head") || event.altKey || event.metaKey || event.ctrlKey) return;
+    const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: count - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    select(targets[event.key]);
+    picker.children[current].focus({ preventScroll: true });
+  });
+
+  let drag;
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      face: event.target.closest(".project-face"), offset: 0
+    };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    if (!stage.classList.contains("dragging")) {
+      const dy = event.clientY - drag.y;
+      if (Math.hypot(dx, dy) < 6) return;
+      // A drag that ends back at its starting point must not open the dialog.
+      drag.face = null;
+      if (Math.abs(dx) < Math.abs(dy)) return;
+      stage.classList.add("dragging");
+    }
+    drag.offset = Math.max(-1, Math.min(1, dx / (stage.offsetHeight * 1.3)));
+    if (!reduced.matches) turn(rotation + drag.offset * step);
+  });
+  stage.addEventListener("pointerup", event => {
+    if (event.pointerId !== drag?.id) return;
+    const { face, offset } = drag;
+    drag = null;
+    stage.classList.remove("dragging");
+    if (offset) {
+      select(Math.abs(offset) > .14 ? current - Math.sign(offset) : current);
+      picker.children[current].focus({ preventScroll: true });
+    } else if (face) {
+      const index = Number(face.dataset.index);
+      if (index === current) {
+        const details = projects[index].querySelector(".open-project");
+        details.focus({ preventScroll: true });
+        details.click();
+      } else {
+        select(index);
+        picker.children[current].focus({ preventScroll: true });
+      }
+    }
+  });
+  stage.addEventListener("lostpointercapture", event => {
+    if (event.pointerId !== drag?.id) return;
+    drag = null;
+    stage.classList.remove("dragging");
+    turn(rotation);
+  });
+
+  function selectFromHash() {
+    const index = projects.findIndex(project => "#" + project.id === location.hash);
+    if (index >= 0) {
+      select(index);
+      section.scrollIntoView({ behavior: "instant" });
+    }
+  }
+  section.classList.add("carousel");
+  section.setAttribute("aria-roledescription", "carousel");
+  select(0);
+  viewer.hidden = false;
+  selectFromHash();
+  window.addEventListener("hashchange", selectFromHash);
+}
+setupProjects(document.querySelector("#projects"));
+
 const inquiry = document.querySelector("#inquiry");
 const service = inquiry.elements.service;
 const formStatus = document.querySelector("#form-status");
@@ -209,6 +359,6 @@ if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-
       reveal.unobserve(target);
     }
   });
-  document.querySelectorAll(".feature, .project, .services > a, .about > div:last-child, .skill-groups > div, .experience li, #inquiry")
+  document.querySelectorAll(".services > a, .about > div:last-child, .skill-groups > div, .experience li, #inquiry")
     .forEach(element => reveal.observe(element));
 }

@@ -22,12 +22,12 @@
     } catch {}
     document.documentElement.classList.add("js");
   </script>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=carousel-1">
+  <script defer src="script.js?v=carousel-1"></script>
   <script defer src="snow.js"></script>
 </head>
-<body class="christmas">
-  <canvas class="snow" aria-hidden="true"></canvas>
+<body class="new-year">
+  <canvas class="snow" aria-hidden="true" hidden></canvas>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -56,6 +56,25 @@
       </g>
       <path fill="currentColor" d="M12 5q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/>
     </symbol>
+    <symbol id="year-ribbon" viewBox="0 0 128 80" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-10 64 40)">
+        <defs><path id="ribbon" d="M7 27Q60 20 120 27l-7 12 7 13Q61 45 7 52l7-13Z"/></defs>
+        <use href="#ribbon" stroke="white" stroke-width="7" fill="white"/>
+        <use href="#ribbon" stroke="#191821" stroke-width="2" fill="#ffda43"/>
+        <path id="greeting-arc" d="M15 43Q63 37 113 43" fill="none"/>
+        <text font-size="11.9" font-weight="850" letter-spacing="-.55" fill="#17171b"><textPath href="#greeting-arc" startOffset="50%" text-anchor="middle">Happy New Year!</textPath></text>
+      </g>
+      <path fill="#ffbd24" stroke="#191821" stroke-width="1.8" d="M33 6q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11Z"/>
+      <path d="m50 17 4-7m37 52 4 7" stroke="#ff536e" stroke-width="3.8"/>
+      <path d="M68 13q-4-8 3-7t8 6" stroke="#9271ff" stroke-width="3" fill="none"/>
+      <path d="m64 62-6 9m48-16 7 2" stroke="#00b994" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="firework" viewBox="0 0 64 64" stroke-linecap="round" fill="none">
+      <path d="M31 20q-1-10 4-15M20 29q-7-5-15-3m40 5q7-6 14-4M32 44l-1 12" stroke="#ffb21c" stroke-width="3.5"/>
+      <path d="M22 21q-3-7-9-9m29 10 9-9M20 41q-7 3-9 10m30-10q7 1 12 10" stroke="#ff536e" stroke-width="3.5"/>
+      <path d="m10 36-4 1m51 0 3 1M25 9l-1-3m0 45-2 6m19-6 2 5m0-42 2-5" stroke="#9674ff" stroke-width="3"/>
+      <path fill="#ffdb42" stroke="#191821" stroke-width="2" stroke-linejoin="round" d="m32 23 3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1Z"/>
+    </symbol>
   </svg>
   <a href="#main" class="skip">Skip to content</a>
   <header class="header">
@@ -73,6 +92,13 @@
         <a class="mobile-contact" href="#contact">Contact</a>
       </nav>
       <div class="actions">
+        <button class="snow-toggle icon-link" type="button" aria-label="Snowfall" aria-pressed="false" title="Turn snow on" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path id="ice" d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3"/>
+            <use href="#ice" transform="rotate(60 12 12)"/>
+            <use href="#ice" transform="rotate(120 12 12)"/>
+          </svg>
+        </button>
         <button class="theme icon-link" type="button" aria-label="Toggle dark mode" aria-pressed="false">
           <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/></svg>
           <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></svg>
@@ -121,6 +147,8 @@
                   <path d="M498 640q1 11 11 12-10 2-11 12-2-10-11-12 10-2 11-12Z"/>
                 </g>
                 <use class="festive" href="#candy-cane" x="439" y="619" width="67" height="78"/>
+                <use class="new-year-only" href="#year-ribbon" x="411" y="607" width="122" height="76"/>
+                <use class="new-year-only" href="#firework" x="677" y="716" width="54" height="54"/>
                 <path class="spark" d="M698 800q1 13 14 15-13 2-14 16-2-14-14-16 12-2 14-15Z"/>
               </g>
               <g class="code-doodle" transform="rotate(13 681 682)" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
@@ -146,6 +174,18 @@
                   <path fill="#fffdf5" d="M-28-27q28-10 56 0c6 2 5 15-2 14q-26-8-52 0c-7 1-8-12-2-14Z"/>
                   <path stroke="#ffa251" stroke-width="4" d="M-21 0h4M17 0h4"/>
                 </g>
+                <g class="new-year-only" stroke-linejoin="round" stroke-linecap="round">
+                  <g transform="rotate(-24 0 -24)">
+                    <path d="M-21-23 0-64l21 41q-20 6-42 0Z" fill="white" stroke="white" stroke-width="7"/>
+                    <path d="M-21-23 0-64l21 41q-20 6-42 0Z" fill="#9765ff"/>
+                    <path d="m-7-48 10-6 3 6-18 11Zm-11 21 27-15 3 6-25 14-6-2Z" fill="#ffef80" stroke="none"/>
+                    <path d="M-20-24q20 6 40 0" stroke="#191821" stroke-width="7" fill="none"/>
+                    <path d="M-20-24q20 6 40 0" stroke="#52e7c0" stroke-width="3" fill="none"/>
+                    <circle cy="-64" r="8.5" fill="white" stroke="none"/>
+                    <circle cy="-64" r="5.6" fill="#ff506d"/>
+                  </g>
+                  <path stroke="#ff9064" stroke-width="4" d="M-21 0h4M17 0h4"/>
+                </g>
               </g></g>
             </svg>
             <span class="photo-back">
@@ -157,8 +197,9 @@
                     <path d="M74 27q1 10 11 11-10 2-11 12-2-10-12-12 10-1 12-11Z"/>
                   </g>
                   <use class="festive" href="#candy-cane" x="18" y="9" width="67" height="78"/>
+                  <use class="new-year-only" href="#firework" x="21" y="9" width="70" height="70"/>
                   <path class="spark" d="M298 195q1 13 14 15-13 2-14 15-2-13-15-15 13-2 15-15Z"/>
-                  <use class="festive" href="#smiley" transform="translate(272 250) scale(.9)"/>
+                  <use class="seasonal-smiley" href="#smiley" transform="translate(272 250) scale(.9)"/>
                 </g>
                 <path d="M18 181c-7 33 16 72 38 70 17-1 16-24 1-23-17 1-15 39 18 49l15 3m-12-13 13 14-19 7"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -186,36 +227,47 @@
         </svg></h2>
         <a class="text-link" href="https://github.com/lokialpha?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
       </div>
-      <article class="feature" id="johnny">
-        <div class="feature-copy">
+      <div class="work-viewer" hidden>
+        <div class="project-window" aria-hidden="true">
+          <div class="project-stage">
+            <div class="project-wheel"></div>
+          </div>
+        </div>
+        <div class="project-controls">
+          <button type="button" class="icon-link previous-project" aria-label="Previous project">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <div class="project-picker" role="group" aria-label="Choose a project"></div>
+          <button type="button" class="icon-link next-project" aria-label="Next project">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <span class="project-announcement" role="status"></span>
+      </div>
+      <div class="work-grid">
+        <article class="project" id="johnny">
+          <div class="cover"><img src="assets/johnny-chang-current.webp" alt="Johnny Chang &amp; Co. jewelry storefront" width="1280" height="980"></div>
           <p class="kicker">Current project</p>
           <h3>Johnny Chang &amp;&nbsp;Co.</h3>
           <p>A custom jewelry store in English and Thai. Shoppers choose a metal, stone and setting, then send their design to a jeweler for review.</p>
           <p class="stack">Next.js · TypeScript · Prisma · PostgreSQL</p>
-          <div class="feature-actions">
-            <button type="button" class="pill open-project" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <a class="text-link" href="https://johnnychangandco.com/" target="_blank" rel="noopener noreferrer">Visit website <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
-          </div>
-        </div>
-        <a class="showcase" href="https://johnnychangandco.com/" aria-label="Explore Johnny Chang &amp; Co." target="_blank" rel="noopener noreferrer">
-          <img src="assets/johnny-chang-current.webp" alt="Johnny Chang &amp; Co. jewelry storefront" width="1280" height="980">
-        </a>
-        <template>
-          <img src="assets/johnny-chang-current.webp" alt="Johnny Chang &amp; Co. homepage with a custom design button and jewelry collections" width="1280" height="980">
-          <h4>Made-to-order jewelry</h4>
-          <p>I built an English and Thai storefront where shoppers can browse rings, necklaces and earrings, then choose a metal, stone and setting for a custom piece. A jeweler reviews the design and confirms the price before crafting begins.</p>
-          <h4>Diamond sourcing and guest orders</h4>
-          <p>Shoppers can request a loose diamond by shape and describe what they want so the team can source options and send a quote. Guests can look up an order from the storefront.</p>
-          <a class="pill" href="https://johnnychangandco.com/" target="_blank" rel="noopener noreferrer">Visit website <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
-        </template>
-      </article>
-      <div class="work-grid">
+          <button type="button" class="pill open-project" aria-label="Johnny Chang &amp; Co. project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <noscript><a href="https://johnnychangandco.com/">Visit website</a></noscript>
+          <template>
+            <img src="assets/johnny-chang-current.webp" alt="Johnny Chang &amp; Co. homepage with a custom design button and jewelry collections" width="1280" height="980">
+            <h4>Made-to-order jewelry</h4>
+            <p>I built an English and Thai storefront where shoppers can browse rings, necklaces and earrings, then choose a metal, stone and setting for a custom piece. A jeweler reviews the design and confirms the price before crafting begins.</p>
+            <h4>Diamond sourcing and guest orders</h4>
+            <p>Shoppers can request a loose diamond by shape and describe what they want so the team can source options and send a quote. Guests can look up an order from the storefront.</p>
+            <a class="pill" href="https://johnnychangandco.com/" target="_blank" rel="noopener noreferrer">Visit website <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </template>
+        </article>
         <article class="project" id="loki-daty">
           <div class="cover"><img src="assets/loki-daty-v2.webp" width="1280" height="820" alt="Loki Daty Version 2 homepage with Card Studio, Time Capsule and an interactive calendar" loading="lazy"></div>
           <h3>Loki Daty</h3>
           <p>An offline-first mobile app for birthdays, anniversaries and other important dates.</p>
           <p class="stack">React Native · Expo · TypeScript · SQLite</p>
-          <button type="button" class="text-link open-project" aria-label="Loki Daty project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="pill open-project" aria-label="Loki Daty project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <noscript><a href="https://lokidaty.aungaung.org/">Visit Loki Daty</a></noscript>
           <template>
             <img src="assets/loki-daty-v2.webp" alt="Loki Daty Version 2 homepage with Card Studio, Time Capsule and an interactive calendar" width="1280" height="820">
@@ -231,7 +283,7 @@
           <h3>AlphaBook</h3>
           <p>A group reading app with shared sessions, chapter and page tracking, and discussion threads.</p>
           <p class="stack">React · Expo · TypeScript · Supabase</p>
-          <button type="button" class="text-link open-project" aria-label="AlphaBook project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="pill open-project" aria-label="AlphaBook project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <noscript><a href="https://github.com/lokialpha/AlphaBook">View on GitHub</a></noscript>
           <template>
             <img src="assets/alphabook.webp" alt="Local preview of the AlphaBook web app" width="1280" height="820">
@@ -247,7 +299,7 @@
           <h3>AlphaTech Shop</h3>
           <p>A digital storefront where shoppers compare plans and continue their order on Telegram.</p>
           <p class="stack">React · TypeScript · Tailwind CSS</p>
-          <button type="button" class="text-link open-project" aria-label="AlphaTech Shop project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="pill open-project" aria-label="AlphaTech Shop project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <noscript><a href="https://github.com/lokialpha/alphatech-shop">View on GitHub</a></noscript>
           <template>
             <img src="assets/alphatech.jpg" alt="AlphaTech product catalog with category and price filters" width="1280" height="820">
@@ -263,7 +315,7 @@
           <h3>LetsPhuket</h3>
           <p>A mobile guide to a Phuket shop’s catalog, with product details and visitor information.</p>
           <p class="stack">JavaScript · Supabase · CSS</p>
-          <button type="button" class="text-link open-project" aria-label="LetsPhuket project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="pill open-project" aria-label="LetsPhuket project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <noscript><a href="https://github.com/lokialpha/letsphuket">View on GitHub</a></noscript>
           <template>
             <img src="assets/letsphuket.jpg" alt="LetsPhuket age confirmation screen before entering the catalog" width="1280" height="820">
@@ -279,7 +331,7 @@
           <h3>Point of Sale</h3>
           <p>An early Laravel project for managing products and orders, started in 2023.</p>
           <p class="stack">Laravel · PHP · JavaScript</p>
-          <button type="button" class="text-link open-project" aria-label="Point of Sale project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="pill open-project" aria-label="Point of Sale project details" aria-haspopup="dialog" aria-controls="project-dialog">Project details <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <noscript><a href="https://github.com/lokialpha/pos_project">Original Laravel project</a></noscript>
           <template>
             <img src="assets/ace-pos.jpg" alt="Sign-in screen from the later Ace POS version" width="1280" height="820">
